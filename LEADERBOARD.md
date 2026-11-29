@@ -1,18 +1,10 @@
 # secfoo contributor leaderboard
 
-_Updated 2026-11-16 21:58:56 UTC by [`leaderboard.yml`](https://github.com/secfoo-com/secfoo/blob/main/.github/workflows/leaderboard.yml). Generated file; edits here are overwritten._
+_Updated 2026-11-29 15:33:47 UTC by [`leaderboard.yml`](https://github.com/SriRamkunamsetty/secfoo/blob/main/.github/workflows/leaderboard.yml). Generated file; edits here are overwritten._
 
 ## Standings
 
-| # | Contributor | Points | Level | Hard | Medium | Low | Merged PRs |
-|---:|---|---:|---|---:|---:|---:|---:|
-| 1 | [@karthickmk2001](https://github.com/karthickmk2001) | **76** | Silver | 4 | 5 | 2 | 18 |
-| 2 | [@kushaldave002](https://github.com/kushaldave002) | **18** | — | 0 | 3 | 0 | 3 |
-| 3 | [@dbdefault](https://github.com/dbdefault) | **12** | — | 0 | 1 | 2 | 3 |
-| 4 | [@AdithKB](https://github.com/AdithKB) | **6** | — | 0 | 1 | 0 | 4 |
-| 5 | [@bfs2021](https://github.com/bfs2021) | **3** | — | 0 | 0 | 1 | 1 |
-
-Merged PRs but no scored issues yet: [@vsn411](https://github.com/vsn411), [@AmirNCI](https://github.com/AmirNCI), [@Varunpoojari](https://github.com/Varunpoojari), [@geet038](https://github.com/geet038), [@Melwinjoel20](https://github.com/Melwinjoel20).
+No points awarded yet. Merge a PR that closes an issue with a `difficulty:` label to get on the board.
 
 ## How points work
 
@@ -30,31 +22,11 @@ Points come from the `difficulty:` label on the issue a merged PR closes (link i
 | Silver | 50 |
 | Bronze | 25 |
 
-Each issue is scored once, for the first PR merged that closes it. Bots are excluded. Full rules: [CONTRIBUTING.md](https://github.com/secfoo-com/secfoo/blob/main/CONTRIBUTING.md#hackathon-points).
+Each issue is scored once, for the first PR merged that closes it. Bots are excluded. Full rules: [CONTRIBUTING.md](https://github.com/SriRamkunamsetty/secfoo/blob/main/CONTRIBUTING.md#hackathon-points).
 
 ## Recent awards
 
-| Merged | Contributor | PR | Issue | Difficulty | Points |
-|---|---|---|---|---|---:|
-| 2026-11-15 | [@bfs2021](https://github.com/bfs2021) | [#126](https://github.com/secfoo-com/secfoo/pull/126) | [#119](https://github.com/secfoo-com/secfoo/issues/119) CLI bugs: no `--version`, spinner floods non-TTY logs when FORCE_COLOR is set, completion lines printed twice | low | +3 |
-| 2026-11-14 | [@AdithKB](https://github.com/AdithKB) | [#105](https://github.com/secfoo-com/secfoo/pull/105) | [#93](https://github.com/secfoo-com/secfoo/issues/93) Run your own skill from anywhere: `--skill-file` with URLs, and shared skill packs | medium | +6 |
-| 2026-11-12 | [@karthickmk2001](https://github.com/karthickmk2001) | [#103](https://github.com/secfoo-com/secfoo/pull/103) | [#68](https://github.com/secfoo-com/secfoo/issues/68) Runtime package inventory: loaded versions, drift and live advisories | medium | +6 |
-| 2026-11-12 | [@karthickmk2001](https://github.com/karthickmk2001) | [#102](https://github.com/secfoo-com/secfoo/pull/102) | [#54](https://github.com/secfoo-com/secfoo/issues/54) Import coverage files as runtime evidence | low | +3 |
-| 2026-11-12 | [@karthickmk2001](https://github.com/karthickmk2001) | [#101](https://github.com/secfoo-com/secfoo/pull/101) | [#80](https://github.com/secfoo-com/secfoo/issues/80) Runtime evidence at the developer stage: CLI, SARIF and CI gate | medium | +6 |
-| 2026-11-12 | [@karthickmk2001](https://github.com/karthickmk2001) | [#100](https://github.com/secfoo-com/secfoo/pull/100) | [#73](https://github.com/secfoo-com/secfoo/issues/73) Probe ↔ sensor protocol and conformance kit (one contract for every runtime) | hard | +10 |
-| 2026-11-12 | [@karthickmk2001](https://github.com/karthickmk2001) | [#99](https://github.com/secfoo-com/secfoo/pull/99) | [#55](https://github.com/secfoo-com/secfoo/issues/55) Python live sensor (`sys.monitoring`) | hard | +10 |
-| 2026-11-12 | [@karthickmk2001](https://github.com/karthickmk2001) | [#98](https://github.com/secfoo-com/secfoo/pull/98) | [#66](https://github.com/secfoo-com/secfoo/issues/66) Runtime ingest API: sensors use your Secfoo API key | hard | +10 |
-| 2026-11-11 | [@karthickmk2001](https://github.com/karthickmk2001) | [#91](https://github.com/secfoo-com/secfoo/pull/91) | [#79](https://github.com/secfoo-com/secfoo/issues/79) Custom skills: add your own skills without changing code | medium | +6 |
-| 2026-11-11 | [@karthickmk2001](https://github.com/karthickmk2001) | [#89](https://github.com/secfoo-com/secfoo/pull/89) | [#52](https://github.com/secfoo-com/secfoo/issues/52) Build a vulnerable-function watchlist from advisories | medium | +6 |
-| 2026-11-11 | [@karthickmk2001](https://github.com/karthickmk2001) | [#88](https://github.com/secfoo-com/secfoo/pull/88) | [#53](https://github.com/secfoo-com/secfoo/issues/53) Runtime evidence format, storage and `secfoo runtime ingest` | hard | +10 |
-| 2026-11-11 | [@karthickmk2001](https://github.com/karthickmk2001) | [#90](https://github.com/secfoo-com/secfoo/pull/90) | [#57](https://github.com/secfoo-com/secfoo/issues/57) Runtime evidence in the SCA dashboard | medium | +6 |
-| 2026-11-11 | [@karthickmk2001](https://github.com/karthickmk2001) | [#86](https://github.com/secfoo-com/secfoo/pull/86) | [#32](https://github.com/secfoo-com/secfoo/issues/32) api agent: pre-flight prompt-size cap, and a distinct exit code when --max-cost is exceeded | low | +3 |
-| 2026-11-10 | [@dbdefault](https://github.com/dbdefault) | [#65](https://github.com/secfoo-com/secfoo/pull/65) | [#50](https://github.com/secfoo-com/secfoo/issues/50) Docs: per-agent setup and troubleshooting guide | low | +3 |
-| 2026-11-10 | [@dbdefault](https://github.com/dbdefault) | [#64](https://github.com/secfoo-com/secfoo/pull/64) | [#48](https://github.com/secfoo-com/secfoo/issues/48) Use a distinct exit code when a run stops at `--max-cost` | low | +3 |
-| 2026-11-10 | [@dbdefault](https://github.com/dbdefault) | [#63](https://github.com/secfoo-com/secfoo/pull/63) | [#49](https://github.com/secfoo-com/secfoo/issues/49) New agent adapter: add support for another coding-agent CLI | medium | +6 |
-| 2026-11-08 | [@kushaldave002](https://github.com/kushaldave002) | [#61](https://github.com/secfoo-com/secfoo/pull/61) | [#47](https://github.com/secfoo-com/secfoo/issues/47) Support GitLab and Bitbucket repository URLs as targets | medium | +6 |
-| 2026-11-08 | [@kushaldave002](https://github.com/kushaldave002) | [#60](https://github.com/secfoo-com/secfoo/pull/60) | [#45](https://github.com/secfoo-com/secfoo/issues/45) Let users choose the model for each agent | medium | +6 |
-| 2026-11-08 | [@kushaldave002](https://github.com/kushaldave002) | [#59](https://github.com/secfoo-com/secfoo/pull/59) | [#46](https://github.com/secfoo-com/secfoo/issues/46) SARIF output for `secfoo findings export` | medium | +6 |
+None yet.
 
 ## Needs a difficulty label
 
