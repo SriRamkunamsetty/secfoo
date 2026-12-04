@@ -15,6 +15,7 @@ from secfoo.automations.hosts.devin import DevinHostAdapter
 from secfoo.automations.hosts.droid import DroidHostAdapter
 from secfoo.automations.hosts.gemini_cli import GeminiCLIHostAdapter
 from secfoo.automations.hosts.grok_build import GrokBuildHostAdapter
+from secfoo.automations.hosts.opencode import OpenCodeHostAdapter
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +28,7 @@ HOSTS: dict[str, HostHookAdapter] = {
     "droid": DroidHostAdapter(),
     "gemini-cli": GeminiCLIHostAdapter(),
     "grok-build": GrokBuildHostAdapter(),
+    "opencode": OpenCodeHostAdapter(),
 }
 
 
