@@ -8,6 +8,7 @@ from typing import Any
 
 from secfoo.automations.hosts.base import HostHookAdapter
 from secfoo.automations.hosts.claude_code import ClaudeCodeHostAdapter
+from secfoo.automations.hosts.codex import CodexHostAdapter
 from secfoo.automations.hosts.copilot import CopilotHostAdapter
 from secfoo.automations.hosts.grok_build import GrokBuildHostAdapter
 
@@ -15,6 +16,7 @@ logger = logging.getLogger(__name__)
 
 HOSTS: dict[str, HostHookAdapter] = {
     "claude-code": ClaudeCodeHostAdapter(),
+    "codex": CodexHostAdapter(),
     "copilot": CopilotHostAdapter(),
     "grok-build": GrokBuildHostAdapter(),
 }
