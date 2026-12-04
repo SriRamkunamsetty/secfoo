@@ -9,12 +9,14 @@ from typing import Any
 from secfoo.automations.hosts.antigravity import AntigravityHostAdapter
 from secfoo.automations.hosts.base import HostHookAdapter
 from secfoo.automations.hosts.claude_code import ClaudeCodeHostAdapter
+from secfoo.automations.hosts.cline import ClineHostAdapter
 from secfoo.automations.hosts.codex import CodexHostAdapter
 from secfoo.automations.hosts.copilot import CopilotHostAdapter
 from secfoo.automations.hosts.devin import DevinHostAdapter
 from secfoo.automations.hosts.droid import DroidHostAdapter
 from secfoo.automations.hosts.gemini_cli import GeminiCLIHostAdapter
 from secfoo.automations.hosts.grok_build import GrokBuildHostAdapter
+from secfoo.automations.hosts.kiro import KiroHostAdapter
 from secfoo.automations.hosts.opencode import OpenCodeHostAdapter
 
 logger = logging.getLogger(__name__)
@@ -22,12 +24,14 @@ logger = logging.getLogger(__name__)
 HOSTS: dict[str, HostHookAdapter] = {
     "antigravity": AntigravityHostAdapter(),
     "claude-code": ClaudeCodeHostAdapter(),
+    "cline": ClineHostAdapter(),
     "codex": CodexHostAdapter(),
     "copilot": CopilotHostAdapter(),
     "devin": DevinHostAdapter(),
     "droid": DroidHostAdapter(),
     "gemini-cli": GeminiCLIHostAdapter(),
     "grok-build": GrokBuildHostAdapter(),
+    "kiro": KiroHostAdapter(),
     "opencode": OpenCodeHostAdapter(),
 }
 
