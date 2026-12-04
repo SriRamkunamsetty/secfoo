@@ -428,6 +428,8 @@ def enable_automation(
         warnings.append("Copilot also reads .claude/settings.json; secfoo de-duplication prevents double-running overlapping recipes.")
     if adapter.host_id == "codex":
         warnings.append("Codex requires reviewing and trusting newly added hooks before execution (never use --dangerously-bypass-hook-trust).")
+    if adapter.host_id == "devin" and ((project_root or Path.cwd()).resolve() / ".claude" / "settings.json").is_file():
+        warnings.append("Devin also reads .claude/settings.json; secfoo de-duplication prevents double-running overlapping recipes.")
 
     old_text = path.read_text(encoding="utf-8") if path.is_file() else ""
     old_doc = _read_json_doc(path)
@@ -447,6 +449,17 @@ def enable_automation(
         new_doc = _merge_antigravity_hooks(
             old_doc, recipe, cmd, enable=True, adapter_default_timeout=adapter.default_timeout_seconds,
         )
+    elif adapter.host_id == "devin" and scope == "project":
+        # .devin/hooks.v1.json puts event keys at the top level directly (#248)
+        wrapped = _merge_claude_like_hooks(
+            {"hooks": old_doc} if old_doc else {},
+            recipe,
+            adapter.host_id,
+            cmd,
+            enable=True,
+            adapter_default_timeout=adapter.default_timeout_seconds,
+        )
+        new_doc = wrapped.get("hooks", {})
     else:
         new_doc = _merge_claude_like_hooks(
             old_doc, recipe, adapter.host_id, cmd, enable=True, adapter_default_timeout=adapter.default_timeout_seconds,
@@ -502,6 +515,16 @@ def disable_automation(
         new_doc = _merge_antigravity_hooks(
             old_doc, recipe, "", enable=False, adapter_default_timeout=adapter.default_timeout_seconds,
         )
+    elif adapter.host_id == "devin" and scope == "project":
+        wrapped = _merge_claude_like_hooks(
+            {"hooks": old_doc} if old_doc else {},
+            recipe,
+            adapter.host_id,
+            "",
+            enable=False,
+            adapter_default_timeout=adapter.default_timeout_seconds,
+        )
+        new_doc = wrapped.get("hooks", {})
     else:
         new_doc = _merge_claude_like_hooks(
             old_doc, recipe, adapter.host_id, "", enable=False, adapter_default_timeout=adapter.default_timeout_seconds,
@@ -537,7 +560,7 @@ def list_enabled_recipes(tool: str, *, project_root: Path | None = None) -> set[
             doc = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        hooks = doc.get("hooks") if isinstance(doc, dict) else None
+        hooks = doc.get("hooks") if isinstance(doc, dict) and "hooks" in doc else doc
         if not isinstance(hooks, dict):
             continue
         for groups in hooks.values():
@@ -646,6 +669,10 @@ def run_doctor(*, tool: str | None = None, project_root: Path | None = None) -> 
                         warnings.append(f"{tc}: defines [hooks] alongside {hooks_json}; Codex warns when mixing both formats.")
                     if "hooks = false" in text.replace(" ", "").lower():
                         warnings.append(f"{tc}: [features] disables hooks.")
+        if hid == "devin":
+            warnings.append("Note: Devin Local hooks do not execute in Restricted Mode.")
+            if (root / ".windsurf" / "hooks.json").is_file():
+                warnings.append("Found legacy .windsurf/hooks.json; Devin Local uses .devin/hooks.v1.json cleanly.")
         checks.append({
             "host": hid,
             "installed": installed,

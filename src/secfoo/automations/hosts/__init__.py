@@ -11,6 +11,7 @@ from secfoo.automations.hosts.base import HostHookAdapter
 from secfoo.automations.hosts.claude_code import ClaudeCodeHostAdapter
 from secfoo.automations.hosts.codex import CodexHostAdapter
 from secfoo.automations.hosts.copilot import CopilotHostAdapter
+from secfoo.automations.hosts.devin import DevinHostAdapter
 from secfoo.automations.hosts.gemini_cli import GeminiCLIHostAdapter
 from secfoo.automations.hosts.grok_build import GrokBuildHostAdapter
 
@@ -21,6 +22,7 @@ HOSTS: dict[str, HostHookAdapter] = {
     "claude-code": ClaudeCodeHostAdapter(),
     "codex": CodexHostAdapter(),
     "copilot": CopilotHostAdapter(),
+    "devin": DevinHostAdapter(),
     "gemini-cli": GeminiCLIHostAdapter(),
     "grok-build": GrokBuildHostAdapter(),
 }
